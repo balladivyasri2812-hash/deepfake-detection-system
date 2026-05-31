@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deepfake Detection System</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Deepfake Detection System</h1>
+
+    <h2>Dataset Loaded Successfully ✅</h2>
+
+    <div class="count">
+        Real Images: 5
+    </div>
+
+    <div class="count">
+        Fake Images: 5
+    </div>
+
+    <br>
+
+    <form method="POST">
+
+        <input type="file">
+
+        <br><br>
+
+        <button type="submit">
+            Detect Image
+        </button>
+
+    </form>
+
+    <br>
+
+    {% if prediction %}
+
+    <h2 style="color:green;">
+        Prediction: {{ prediction }}
+    </h2>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
